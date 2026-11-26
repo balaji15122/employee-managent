@@ -12,15 +12,27 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 const CLIENT_ORIGINS = [
   ...(process.env.CLIENT_ORIGIN || 'http://localhost:5173')
-  .split(',')
-  .map((origin) => origin.trim())
-  .filter(Boolean),
-  'https://client-zeta-two-95.vercel.app',
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean),
 ];
+
+const isAllowedOrigin = (origin) => {
+  if (CLIENT_ORIGINS.includes(origin)) return true;
+
+  // Vercel assigns a unique subdomain to preview and production deployments.
+  return /^https:\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)*\.vercel\.app$/i.test(origin);
+};
 
 app.use(
   cors({
-    origin: CLIENT_ORIGINS,
+    origin(origin, callback) {
+      if (!origin || isAllowedOrigin(origin)) {
+        return callback(null, true);
+      }
+
+      return callback(new Error('Origin is not allowed by CORS'));
+    },
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
     credentials: true,
   })

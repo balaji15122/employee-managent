@@ -73,6 +73,9 @@ On Render, set `CLIENT_ORIGIN` to the deployed Vercel URL:
 CLIENT_ORIGIN=https://client-zeta-two-95.vercel.app
 ```
 
+Vercel preview and production `*.vercel.app` domains are also accepted, so a
+new Vercel deployment URL can call the API without another CORS code change.
+
 Set `MONGO_URI` in Render's environment variables; do not commit database
 credentials. Redeploy the Render service after changing its environment
 variables, then redeploy Vercel so it rebuilds the frontend with the production
