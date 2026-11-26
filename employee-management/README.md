@@ -58,6 +58,26 @@ npm run dev
 
 Open `http://localhost:5173` in your browser.
 
+### Production deployment
+
+The project includes `client/.env.production`, which points Vercel builds at the
+Render API:
+
+```env
+VITE_API_URL=https://employee-managent-1.onrender.com/api
+```
+
+On Render, set `CLIENT_ORIGIN` to the deployed Vercel URL:
+
+```env
+CLIENT_ORIGIN=https://client-zeta-two-95.vercel.app
+```
+
+Set `MONGO_URI` in Render's environment variables; do not commit database
+credentials. Redeploy the Render service after changing its environment
+variables, then redeploy Vercel so it rebuilds the frontend with the production
+API URL.
+
 ---
 
 ## API Documentation
